@@ -1,12 +1,11 @@
 .{
     .name = .argparser,
-    .version = "0.1.0",
+    .version = "0.1.1",
     .fingerprint = 0x9305071f63c54b14,
     .minimum_zig_version = "0.17.0",
     .paths = .{
         "build.zig",
         "build.zig.zon",
-        "src/main.zig",
         "src/zArgParser.zig",
     },
 }
