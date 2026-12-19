@@ -62,7 +62,7 @@ const Partner = struct {
             // -m is accepted but redundant : male is the default anyway.
             // if both -f and -m show up, female wins.
             .gender = if (args.doesShortOptionExists('f')) .female else .male,
-            .traits = args.argv orelse &.{},
+            .traits = args.argv,
         };
     }
 
@@ -78,7 +78,7 @@ const Partner = struct {
         var ageStr: ?[]const u8 = null;
         var gender  = Gender.male;
 
-        const longs = args.longOptions orelse &.{};
+        const longs = args.longOptions;
         for (longs) |opt| {
             if (std.mem.eql(u8, opt.option, "Name")) {
                 name = opt.value;
@@ -87,8 +87,8 @@ const Partner = struct {
             }
         }
 
-        const shorts = args.shortOptions orelse "";
-        const pos    = args.argv orelse &.{};
+        const shorts = args.shortOptions;
+        const pos    = args.argv;
 
         var consumed = try allocator.alloc(bool, pos.len);
         defer allocator.free(consumed);

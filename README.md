@@ -51,8 +51,8 @@ pub fn main(init: std.process.Init) !void {
     const nameOpt = args.getLongOption("Name");   // ?LongOption
     const name = if (nameOpt) |o| o.value else null; // ?[]const u8
 
-    for (args.longOptions orelse &.{}) |opt| { /* raw iteration also fine */ }
-    for (args.argv orelse &.{}) |pos| { /* positionals */ }
+    for (args.longOptions) |opt| { /* raw iteration also fine */ }
+    for (args.argv) |pos| { /* positionals */ }
 }
 ```
 
