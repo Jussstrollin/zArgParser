@@ -1,6 +1,6 @@
 .{
     .name = .argparser,
-    .version = "0.2.0",
+    .version = "0.2.1",
     .fingerprint = 0x9305071f63c54b14,
     .minimum_zig_version = "0.17.0",
     .paths = .{

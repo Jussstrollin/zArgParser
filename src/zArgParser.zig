@@ -175,6 +175,18 @@ pub const ArgParser = struct {
             try t.expectEqualStrings("-whyAmIHere", res.argv[3]); // NOT a flag
         }
 
+        // "-x y" as ONE argv element (quoted in shell) : not a valid flag
+        // blob, falls back to positional instead of being dropped
+        {
+            const raw = [_][:0]const u8{ "./x", "-x y", "realarg" };
+            const res = try parser.parse(&raw);
+
+            try t.expectEqual(@as(usize, 0), res.shortOptions.len);
+            try t.expectEqual(@as(usize, 2), res.argv.len);
+            try t.expectEqualStrings("-x y", res.argv[0]);
+            try t.expectEqualStrings("realarg", res.argv[1]);
+        }
+
         // the weird one : interleaved positional, dup keys differing by case,
         // quoted value with spaces, then "--" dumping the rest into argv
         {
@@ -226,9 +238,11 @@ pub const ArgParser = struct {
                     }
                     
                     // if "-..."
-                    const _short = parseShortOption(arg);
-                    if (_short != null) {
-                        try shortOptions.appendSlice(self.allocator, _short.?);
+                    if (parseShortOption(arg)) |short| {
+                        try shortOptions.appendSlice(self.allocator, short);
+                    } else {
+                        // "-x y" style : not a valid flag blob, treat as arg
+                        try argvs.append(self.allocator, arg);
                     }
                     return false;
                 },
